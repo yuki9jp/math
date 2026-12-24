@@ -1,0 +1,285 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,xcolor,booktabs,tikz,fancyhdr,hyperref}
+\geometry{left=21mm,right=21mm,top=24mm,bottom=23mm,headheight=16pt,headsep=13pt,footskip=30pt}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.5pt
+\definecolor{ink}{HTML}{144C60}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={グレースフル木のラベル順を保つ葉の同時挿入}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}離散数学　／　グラフラベリング}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿　05}
+\fancyfoot[L]{\small\sffamily\color{ink}グレースフル木のラベル順を保つ葉の同時挿入}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\quad /\quad 9}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\boldink}[1]{{\sffamily\bfseries\color{ink}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\raggedbottom\emergencystretch=25pt
+\newcommand{\secx}[1]{\par\medskip{\Large\boldink{#1}}\par}
+\newcommand{\q}{\hfill$\square$}
+\begin{document}
+\fontsize{11.5}{20}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+\vspace*{3mm}
+{\fontsize{18}{26}\selectfont\boldink{グレースフル木のラベル順を保つ葉の同時挿入}}\par
+{\large\boldink{単独・二か所検査による判定と適合する選択の総数}}\par
+{\small\sffamily 2026 年 12 月 24 日　　改訂稿・査読前}\par\medskip
+
+\boldink{要旨}　グレースフルな木の辺と頂点ラベルの大小関係を保ちながら、連続するラベルの間に葉を挿入する。各挿入箇所で親を一つ決め、葉の枚数を箇所ごとに独立に変える。このとき、どの枚数でもグレースフル性を保てるかどうかは、各箇所に 1 枚だけ挿入する検査と、各 2 か所に 1 枚ずつ挿入する検査で判定できる。この判定法から、使用できる箇所数の最大値と、親の指定を含む選択の総数を求める動的計画法を導く。さらに、$q$ 辺の木における選択総数の最大値は、空選択を含めて $\lfloor5\cdot2^q/3\rfloor$ であり、中心のラベルが 0 の星がこの値を達成する。
+
+\secx{1　挿入操作の定義}
+
+$q\ge1$ とする。木 $T$ の頂点には $0,\ldots,q$ が一度ずつ付され、隣接頂点のラベルの絶対差が $1,\ldots,q$ を一度ずつ取るとする。このラベリングをグレースフルといい、絶対差を辺の重みと呼ぶ。以下では頂点を元のラベルで表す。区間は整数区間とする。
+
+ラベル $k$ と $k+1$ の間を境界 $k$ と呼ぶ。相異なる境界 $k_i\in[0,q-1]$ を選び、各境界に既存の親 $p_i\in[0,q]$ を一つ指定する。同じ頂点を複数の境界の親に選んでよい。各 $i$ で葉の枚数 $r_i\ge0$ を選び、元の頂点 $x$ の新ラベルを
+\[
+                      F(x)=x+\sum_{k_j<x}r_j
+\]
+とする。境界 $k_i$ に挿入する葉には $F(k_i)+1,\ldots,F(k_i)+r_i$ を与え、すべてを頂点 $p_i$ に結ぶ。親の新ラベルは $F(p_i)$ である。元の辺はすべて残す。
+
+得られるグラフは木であり、頂点ラベルは $0$ から $q+\sum_i r_i$ までを過不足なく覆う。従って問題は重みの重複の有無に尽きる。どの枚数の組でもグレースフルとなる選択 $\{(k_i,p_i)\}_i$ を以下では\boldink{適合する}という。選択を数える際に枚数や選んだ順序は区別しない。空選択も適合する。
+
+\boldink{問い}　ある境界に単独で葉を付けられても、別の境界への挿入でその葉の重みが変わることがある。第 2、3 節では、こうした相互作用を 2 か所ずつ調べれば十分であることを示す。
+
+\newpage
+\fontsize{11.7}{20}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{2　単独検査と二か所検査}
+
+境界 $k$ を横切る辺とは、小さい端点が $k$ 以下、大きい端点が $k$ より大きい辺をいう。その重み集合を $C_k$ とし、各指定について
+\[
+ t_i=\max\{k_i-p_i,\,p_i-k_i-1\},\qquad
+ J_i=[\min(p_i,k_i),\max(p_i,k_i)-1]\setminus\{k_i\}
+\]
+とおく。下端が上端より大きい区間は空とする。$J_i$ は親と挿入箇所の間にある他の境界の集合であり、$|J_i|=t_i$ である。
+
+\boldink{定理 1}　固定した境界と親の選択について、次の三条件は同値である。
+\par (a) 選択が適合する。
+\par (b) 各 1 か所に 1 枚だけ入れる検査と、異なる各 2 か所に 1 枚ずつ入れる検査がすべて成功する。検査対象以外の枚数は 0 とする。
+\par (c) すべての $i$ とすべての相異なる $i,j$ について、それぞれ次が成立する。
+\[
+ C_{k_i}=[t_i+1,q],\qquad
+ k_j\in J_i\ \Longleftrightarrow\ t_j<t_i . \tag{1}
+\]
+
+\boldink{証明}　(a) から (b) は直ちに従う。(b) を仮定して境界 $k_i$ に 1 枚だけ挿入する。旧辺を元の重みの昇順に並べると、その増分は境界を横切る辺で 1、ほかで 0 である。もし隣り合う重み $w,w+1$ で増分が 1 から 0 に下がれば、ともに $w+1$ になってしまう。従って増分は非減少である。新辺の重みは $t_i+1$ なので、旧重みが残す唯一の空きは $t_i+1$ でなければならない。これが (1) の前半である。
+
+異なる境界の横断辺集合は異なる。実際、頂点 0 は必ず境界の左にあり、各頂点への道をたどって横断辺を通るたびに左右を交換すれば、左側の頂点集合 $[0,k]$ を復元できる。重みは辺を一意に決めるので、前半を満たす各 $t_i$ は相異なる。
+
+$t_i<t_j$ とし、両境界に 1 枚ずつ入れる。旧辺から空く重みは $t_i+1,t_j+2$ である。各新辺の重みは単独時の値から高々 1 増え、増えるのはもう一つの境界が親との間にある場合に限る。境界 $k_i$ の新辺は重くても $t_i+2<t_j+2$、境界 $k_j$ の新辺は軽くても $t_j+1>t_i+1$ である。従って前者が $t_i+1$、後者が $t_j+2$ を埋める。よって $k_j\notin J_i$ かつ $k_i\in J_j$ であり、(1) の後半も従う。
+
+\newpage
+\fontsize{11.8}{22}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{3　任意の枚数への拡張}
+
+\boldink{定理 1 の証明の続き}　(c) を仮定する。$0\le t<q$ に対し、$t_i=t$ である指定があれば $r(t)=r_i$、なければ $r(t)=0$ とし、$s(t)=\sum_{u<t}r(u)$ とおく。
+
+境界 $k_i$ に挿入した葉の新しい重みは、親が左ならラベル順に、右ならその逆順に並べると
+\[
+ t_i+\sum_{k_j\in J_i}r_j+1,\ \ldots,\ 
+ t_i+\sum_{k_j\in J_i}r_j+r_i
+\]
+となる。実際、親が左なら $F(k_i)-F(p_i)$ に $1,\ldots,r_i$ を足せばよい。右なら $F(p_i)-F(k_i)$ は自分の境界の幅 $r_i$ も含むので、そこから $r_i,\ldots,1$ を引く。
+
+(1) の後半により上式の和は $s(t_i)$ である。一方、重み $t+1$ の旧辺は $t_i\le t$ である境界だけを横切る。従って各 $t$ について次の区間を得る。
+\[
+ \underbrace{t+s(t)+1,\ \ldots,\ t+s(t)+r(t)}_{\text{新辺の重み（幅 0 なら空）}},
+ \qquad \underbrace{t+s(t)+r(t)+1}_{\text{旧辺の新しい重み}} .
+\]
+$s(t+1)=s(t)+r(t)$ だから各区間は隙間なく続く。最初は 1、最後は $q+\sum_i r_i$ となり、(a) が従う。\q
+
+\boldink{単独の検査だけでは足りない例}　中心 0、葉 $1,2,3$ の星を取る。指定 $A=(1,3)$ と $B=(2,0)$ はそれぞれ単独では成功する。しかし両方を選んで 1 枚ずつ入れると、旧辺と新辺の重みが 3 で重複する。
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lccc}\toprule
+挿入先 & 旧頂点の新ラベル & 旧辺の重み & 新辺の重み\\\midrule
+$A$ のみ & $0,1,3,4$ & $1,3,4$ & $2$\\
+$B$ のみ & $0,1,2,4$ & $1,2,4$ & $3$\\
+$A,B$ & $0,1,3,5$ & $1,3,5$ & $3,4$\\\bottomrule
+\end{tabular}
+\end{center}
+この例では $t_A=1<t_B=2$ にもかかわらず $k_B=2\in J_A$ となる。境界 2 にも挿入すると、境界 1 の新しい葉とその親 3 の距離が 2 から 3 に増える。
+
+\newpage
+\fontsize{11.7}{20.5}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{4　適合する選択の計数と最大化}
+
+\boldink{定理 2}　固定したラベル付きの木 $T$ に対し、適合する選択の総数 $N(T)$ と、一つの選択に含められる境界数の最大値 $B(T)$ は、$O(q^4)$ 回の算術演算と $O(q^3)$ 個の数を保持する記憶領域で同時に求められる。
+
+\boldink{候補の生成}　各境界 $k$ について $t=q-|C_k|$ とする。$C_k=[t+1,q]$ の場合に限り、$k-t,\ k+t+1$ のうち $[0,q]$ に属する値を親候補として残す。定理 1 によりこれで単独検査に通る候補を尽くす。各境界の横断辺は全 $q$ 辺を見れば求まるので、生成は $O(q^2)$ 回の操作で済む。
+
+\boldink{区間による判定}　境界 $k$ を点 $x=2k+1$ で表し、親 $p$ と組にして両端が $x,2p$ の閉区間 $[u,v]$ を対応させる。他の境界の点がこの区間に入ることと、その境界が $J$ に属することは同値である。境界を $t$ の昇順に処理すると、(1) の後半は「新区間がすべての既採用点を含み、新点が既採用区間のどれにも入らない」と読める。
+
+すべての既採用区間は最初の採用点を含む。従ってその和集合は一つの区間 $[c,d]$ となる。既採用点の最小値と最大値を $a,b$ とすれば、追加の必要十分条件と追加後の状態は
+\[
+ u\le a,\quad b\le v,\quad (x<c\ \text{または}\ d<x),
+\]
+\[
+ (a',b',c',d')=(\min(a,x),\max(b,x),\min(c,u),\max(d,v)).
+\]
+空状態からは無条件に $(x,x,u,v)$ に移れる。
+
+\boldink{状態数の削減}　常に $c=a$ または $d=b$ が成り立つ。最初の点は区間の端点である。以後 $x<c$ なら新区間は過去の点を含むので $u=x$ となり、$c'=a'=x$ である。$d<x$ なら同様に $d'=b'=x$ となる。従って 3 座標と等号の側だけで足り、両方が等しいときの側を固定すれば重複もない。
+
+\boldink{集計}　初期値は空状態で個数 1、最大値 0 とする。各境界で見送りか、親を一つ選ぶ。採用時だけ最大値に 1 を加え、同じ状態へ来た個数は加算し、最大値は大きい方を残す。以後の採否は状態だけで決まり、各選択はただ一つの処理経路を持つ。最後に全状態の個数の和と最大値の最大を取ればよい。座標は $[0,2q]$ にあり、各層 $O(q^3)$ 状態、分岐は高々 3、前後 2 層で足りる。個数は $3^q$ 以下で、上の評価では加算と比較を各 1 回の操作と数えた。\q
+
+\newpage
+\fontsize{11.5}{20.5}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{5　全境界を使える木の特徴づけ}
+
+重み $w$ の辺の端点を $a_w<b_w$ と書き、横切る境界の集合を $I_w=[a_w,b_w-1]$ とする。$|I_w|=w$ である。
+
+\boldink{定理 3}　次の三条件は同値である。
+\par (i) 全境界を同時に選べる。すなわち $B(T)=q$ である。
+\par (ii) 各境界に、単独で 1 枚の挿入に成功する親が少なくとも一つある。
+\par (iii) $I_1\subsetneq I_2\subsetneq\cdots\subsetneq I_q$ が成り立つ。
+
+このとき全境界を選ぶ親の指定はちょうど 2 通りである。
+
+\boldink{証明}　(i) から (ii) は他の枚数を 0 とすればよい。(ii) なら定理 1 により、境界 $k$ を重み $w$ の辺が横切れば、それより大きい重みの辺もすべて横切る。従って (iii) が成り立つ。
+
+(iii) を仮定し、$I_0=\varnothing$ とする。$I_{t+1}\setminus I_t$ の唯一の境界を $k_t$ と書く。これは直前の区間の左端か右端に新たに加わった境界であり、$C_{k_t}=[t+1,q]$ である。重み $t+1$ の辺のうち、新境界を加えた側と反対の端点を親に選ぶと、親までの他の境界はちょうど $I_t$ となる。従って (1) を満たす。以下、この親を標準の親と呼ぶ。$t=0$ では便宜上、重み 1 の辺の左端点を標準とする。
+
+$t\ge1$ のとき、もう一方の候補は、たとえ頂点範囲にあっても $I_t$ の境界を一つも含めないので、全境界の指定には使えない。$t=0$ だけは両端点のどちらでもよい。これで (i) と親の個数が従う。\q
+
+\boldink{系 4}　頂点ラベル $0,\ldots,q$ を固定すると、定理 3 を満たす辺集合は $2^{q-1}$ 通りである。
+
+\boldink{証明}　$I_q=[0,q-1]$ から左右いずれかの端を一つずつ除いて $I_1$ まで進む。各区間が辺を一意に定めるので、異なる選び方は異なる辺集合を与える。逆に、区間を短い順にたどると、初めの 1 辺に続いて毎回、既存の頂点区間の外に新しい頂点を一つ加え、反対側の既存端点に結ぶ。従って必ず木ができる。\q
+
+ここで数えたのはラベルを区別した辺集合である。ラベルを忘れて同型な木をまとめた個数とは異なる。
+
+\newpage
+\fontsize{12}{22}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{6　選択総数の厳密な上限}
+
+\boldink{定理 5}　$q\ge1$ のとき、固定したグレースフルラベリングを備えた $q$ 辺の木全体にわたり
+\[
+                    \max_T N(T)=\left\lfloor\frac{5\cdot2^q}{3}\right\rfloor .
+\]
+中心が 0 である星はこの値を達成する。
+
+\boldink{証明}　まず、選択する境界の非空集合だけを決める。単独検査を通る親がない境界を含むなら、選択は成立しない。そうでなければ $t$ の小さい順に並べる。最初の境界には高々 2 通りの親がある。2 番目以降の境界には、最初の境界を親との間に含める条件がある。二つの候補は左右反対側にあるので、使える親は高々一つに決まる。
+
+定理 3 の条件を満たさない場合、単独で使える境界は高々 $q-1$ 個である。従って
+\[
+                   N(T)\le 1+2(2^{q-1}-1)=2^q-1 .
+\]
+以下、定理 3 の条件が成り立つとする。定理 1 の条件は部分集合でも保たれる。各部分集合に標準の親を割り当てると $2^q$ 通りの選択がある。残る選択は、最初の境界 $k_t$ で標準と逆の親を選ぶ場合に限られる。
+
+逆の親が $[0,q]$ にあるような $t$ の集合を $D$ とする。$t=0$ は常に $D$ に入る。逆の親と $k_t$ の間にある $t$ 個の他の境界は、$I_t$ と反対側にあり、すべて $k_t$ より後に処理される。定理 1 によりこれらは選べない。逆に、残りの後続境界はどの部分集合を選んでも、標準の親がそれ以前の全境界を含むため適合する。先行 $t$ 個と禁止される後続 $t$ 個は別なので $2t+1\le q$ であり、
+\[
+ N(T)=2^q+\sum_{t\in D}2^{q-1-2t}
+ \ \le\ 2^q+\sum_{t=0}^{\lfloor(q-1)/2\rfloor}2^{q-1-2t}
+ =\left\lfloor\frac{5\cdot2^q}{3}\right\rfloor .
+\]
+最後の和は、公比 $1/4$ の等比和より、$q$ が偶数なら $(2^{q+1}-2)/3$、奇数なら $(2^{q+1}-1)/3$ である。
+
+中心 0 の星では $I_w=[0,w-1]$、$k_t=t$、標準の親は 0 である。逆の親 $2t+1$ は $2t+1\le q$ のすべてで使える。従って上限を達成する。\q
+
+\boldink{例}　第 3 節の星では標準の 8 通りに、境界 0 で親 1 を選ぶ 4 通りと、境界 1 を最初に選び親 3 を指定する 1 通りが加わる。総数は 13 である。
+
+\newpage
+\fontsize{11.8}{21}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{7　星の接続によって使える境界を増やす}
+
+\boldink{命題 6}　木 $T$ に適合する選択が与えられているとする。$r\ge1$ とし、元のラベルをすべて $r$ だけ増やす。元の 0 頂点を $H$ と呼ぶ。新頂点 $U$ に $q+r+1$ を与えて $H$ と結び、$0,\ldots,r-1$ の $r$ 枚の葉を $U$ に付ける。この木では次の三種類の指定を同時に使える。
+\par (i) 元の各指定 $(k_i,p_i)$ を $(k_i+r,p_i+r)$ に移したもの。
+\par (ii) 境界 $q+r$ で親を $H$ とする指定。
+\par (iii) 境界 $0,\ldots,r-1$ のすべてで親を $U$ とする指定。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick] (2,0)--(6,0) (6,0)--(9,0);
+\foreach \y/\lab in {1.1/0,0/{\cdots},-1.1/{r-1}}{
+\draw[ink] (2,0)--(0,\y);
+\node[circle,draw=ink,fill=white,inner sep=3pt] at (0,\y) {$\lab$};}
+\node[circle,draw=ink,fill=white,minimum size=9mm] at (2,0) {$U$};
+\node[circle,draw=ink,fill=white,minimum size=9mm] at (6,0) {$H$};
+\node[draw=ink,rounded corners,fill=white,minimum width=2.8cm,minimum height=1.35cm] at (10,0) {旧木の残り};
+\node[below,ink] at (2,-.5) {$q+r+1$};
+\node[below,ink] at (6,-.5) {$r$};
+\node[above] at (4,.05) {\small 重み $q+1$};
+\end{tikzpicture}\par
+{\small 図 1　追加挿入を行う前の接続。右側の線は $H$ に接続する旧辺全体を表す。}
+\end{center}
+
+\boldink{証明}　(i) による挿入総数を $n$、(ii) の枚数を $h$、(iii) の合計を $u$ とし、$Q=q+n$、$L=r+u$ とおく。元の選択が適合するので、(i) を行った旧木部分はラベル $[L,L+Q]$ を占め、重みは $[1,Q]$ である。$H$ のラベルは $L$ となる。
+
+(ii) で新たに付ける葉のラベルは $[L+Q+1,L+Q+h]$ なので、重みは $[Q+1,Q+h]$ となる。$U$ のラベルは $L+Q+h+1$ であり、辺 $HU$ は重み $Q+h+1$ を与える。最後に、(iii) による新葉と $U$ の元の葉は合わせて $[0,L-1]$ を占める。これらの辺の重みは $[Q+h+2,Q+h+L+1]$ をちょうど覆う。以上ですべての枚数に対する主張が従う。\q
+
+\boldink{帰結}　接続後の木を $T'$ とすると $B(T')\ge B(T)+r+1$ である。さらに、追加した $r+1$ 指定の任意の部分集合を独立に選べる。元の指定とは境界が異なるため重複はなく、$N(T')\ge2^{r+1}N(T)$ も得られる。
+
+\newpage
+\fontsize{10.8}{17}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{8　有限検査と関連研究}
+
+\boldink{有限検査}　重み $w$ ごとに左端点を $0,\ldots,q-w$ から選べば、調べる辺集合は $q!$ 個である。閉路を含むものを除いた後、定理 2 の計数と最大化を実行した。下表は各 $q$ での集計である。最終列はラベルを区別した、最大値を達成する辺集合の個数を表す。
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rrrrrr}\toprule
+$q$ & 候補数 & 木の数 & $B(T)=q$ & $\max N(T)$ & 最大値達成数\\\midrule
+1&1&1&1&3&1\\
+2&2&2&2&6&2\\
+3&6&4&4&13&2\\
+4&24&12&8&26&6\\
+5&120&40&16&53&2\\
+6&720&164&32&106&14\\
+7&5,040&752&64&213&2\\
+8&40,320&4,020&128&426&18\\\bottomrule
+\end{tabular}
+\end{center}
+\boldink{別の数え方による照合}　$1\le q\le8$ のラベル付きの木、計 4,995 件に対して、区間による判定を使わずに $N(T)$ と $B(T)$ を計算した。各境界と各親について実際に 1 枚を挿入し、重みの重複が生じない組だけを頂点とする補助グラフを作る。異なる境界の 2 組に対し、同時に 1 枚ずつ挿入して成功すれば辺を引く。
+
+定理 1 より、適合する選択はこの補助グラフのクリークと一対一に対応する。空集合も含めたクリークの総数と最大の大きさを求めると、どの木でも第 4 節の動的計画法と一致した。さらに $q\le6$ では、適合する選択ごとに、採用した各境界の枚数を 1 または 2 にした全組合せで挿入後の重みを確認した。
+
+\boldink{実装と計算量}　実装は 4 座標を辞書のキーとし、最適解の一例を復元するために履歴も保持する。第 4 節の記憶量は個数と最大値だけを求める場合の評価である。有限検査は証明と実装を照合するために行った。
+
+\boldink{関連研究}　MathWorld [1] は E. Pegg, Jr. の提案として、ラベルに一つ空きを作り葉を 1 枚挿入する方法を紹介している。Younso [2] は、指定した親への葉の挿入が順位ごとの次数を保つ辺の張り替えまで許しても失敗する例を示した。Liu [3] は各頂点に所定数の葉を付けた木のグレースフル性を、総辺数に関する十分条件の下で扱った。本稿では旧辺と旧ラベルの順序を固定し、挿入先ごとの独立な枚数に対する同時成立を問う。
+
+\newpage
+\fontsize{10.8}{17.4}\selectfont
+\secx{9　形式化の範囲と再検査}
+
+\boldink{本文と Lean の対応}　Lean 4.38.0-rc2 で、本文に関係する 21 宣言と補足の 10 宣言を別々に検査し、いずれも通過した。本文の対象を以下に示す。
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrl@{}}\toprule
+本文 & ファイル名（拡張子を省略） & 件数 & 確認した内容\\\midrule
+第 2、3、7 節 & \texttt{InsertionTests} & 8 & 増分、区間の被覆、接続時の重み\\
+第 4、5 節 & \texttt{SlotState} & 4 & 状態の遷移と区間包含\\
+第 4 節 & \texttt{Compression} & 4 & 端点の等号と圧縮状態の復元\\
+第 6 節 & \texttt{CountBound} & 5 & 漸化式の比較と床関数の等式\\\bottomrule
+\end{tabular*}
+\end{center}
+
+例えば \texttt{InsertionTests.allWidths} では、境界を $t$ で添字付けし、単独・二か所検査に由来する増分の条件を仮定する。このとき、任意の枚数に対して旧辺の新しい重みと新辺の重み区間の始点を求め、対応する区間が必要な重みを重複なく覆うことを示す。木の横断辺からこの条件を導く部分は第 2 節の議論による。
+
+同様に、\texttt{CountBound.starValue} は第 6 節の等比和に対応する漸化式の値を与える。選択と漸化式の対応、星での達成、動的計画法全体の正しさと計算量は紙上で証明した。したがって、上表の件数は本文の定理全体の形式検証を意味しない。
+
+\boldink{補足資料}　\texttt{Transfers} は、葉の親を変更したときに重みを保つ条件や倍率に関する補助結果を収める。これらは本文の証明には用いていない。有限リストを用いた標準ライブラリ版も別に検査した。両版の同値性は検査対象に含めず、上記 10 件には Mathlib 版だけを数えた。
+
+\boldink{再検査}　付属データには各木の辺集合、$N(T)$、$B(T)$ および最大の境界数を実現する選択の一例を収録した。付属の Python プログラムで第 8 節の数値を再計算できる。
+
+\boldink{生成 AI の利用}　課題の選択と手元での検査は研究者本人が行った。問題の具体化、証明探索、形式化、計算用プログラム、文献調査、執筆は主に生成 AI（OpenAI ChatGPT）が担った。本稿は査読前であり、結果の優先性は未確認である。
+
+\secx{参考文献}
+{\small
+[1] Wolfram MathWorld. \href{https://mathworld.wolfram.com/GracefulTreeConjecture.html}{Graceful Tree Conjecture}. 2026 年 12 月 24 日閲覧。\par
+[2] A. Younso. A ranked-degree obstruction to graceful leaf insertion. \href{https://hexagonmath.org/pdf/2612.01473v1}{Hexagon Math, 2612.01473v1} (2026).\par
+[3] B. Liu. A linear threshold for graceful leaf extensions of trees. \href{https://arxiv.org/abs/2612.24069}{arXiv:2612.24069} (2026).\par}
+\end{document}

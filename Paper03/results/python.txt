@@ -1,0 +1,11 @@
+Integrity and import order OK: 11 files. Lean has not yet run.
+5 8 missing start [1]
+7 32 missing start [2]
+s seeds domains direct exclusions
+4 91 226 41 5
+5 118 243 52 4
+6 124 243 96 3
+7 150 260 111 3
+8 157 270 151 5
+9 196 291 176 4
+10 189 291 233 5

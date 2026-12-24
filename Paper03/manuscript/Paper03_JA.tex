@@ -1,0 +1,324 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,xcolor,booktabs,tikz,fancyhdr,hyperref}
+\geometry{left=21mm,right=21mm,top=24mm,bottom=23mm,headheight=16pt,headsep=13pt,footskip=30pt}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.5pt
+\definecolor{ink}{HTML}{144C60}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={道のグレースフルラベリングと上位辺重みの指定}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}離散数学　／　グラフラベリング}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿　03}
+\fancyfoot[L]{\small\sffamily\color{ink}道のグレースフルラベリングと上位辺重みの指定}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\quad /\quad 9}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\boldink}[1]{{\sffamily\bfseries\color{ink}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\raggedbottom\emergencystretch=25pt
+\newcommand{\secx}[1]{\par\medskip{\Large\boldink{#1}}\par}
+\newcommand{\q}{\hfill$\square$}
+\begin{document}
+\fontsize{11}{18.5}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+\vspace*{3mm}
+{\fontsize{18}{26}\selectfont\boldink{道のグレースフルラベリングと上位辺重みの指定}}\par
+{\large\boldink{連続する 2 辺から 10 辺までの降順指定に対する完全分類}}\par
+{\small\sffamily 2026 年 12 月 24 日　　改訂稿・査読前}\par\medskip
+
+\boldink{要旨}　$n$ 頂点の道のどこに連続する $s$ 辺を選んでも、そこに重み $n-1,n-2,\ldots,n-s$ をこの順に置けるか。この問いに対し、$2\le s\le10$ の各 $s$ について、通常のグレースフルラベリングと $\alpha$ ラベリングのそれぞれで可能な $n$ をすべて決定する。例えば $\alpha$ 版で上位 6 辺を指定すると、19 頂点では可能だが、20 頂点では不可能で、21 頂点以降は常に可能となる。証明では、端点に由来する必要条件と、有限個の順位列の両端を延長して無限範囲を覆う構成を組み合わせる。
+
+\secx{1　問題の設定}
+道 $P_n$ の頂点を左から $0,\ldots,n-1$ とし、頂点 $i$ と $i+1$ の間の辺を辺 $i$ と呼ぶ。整数の区間を $[a,b]=\{a,a+1,\ldots,b\}$ と書く。$[0,n-1]$ の順列 $f$ に対して
+\[
+                  D_i(f)=|f(i)-f(i+1)|\qquad(0\le i<n-1)
+\]
+とおく。$D_i(f)$ が $[1,n-1]$ の順列なら $f$ はグレースフルである。さらに整数 $t$ が存在して、各辺の片端だけが $t$ 未満のラベルを持つとき、$f$ を $\alpha$ ラベリングという。
+
+$n\ge s+1$ とする。どの $p\in[0,n-s-1]$ に対しても、あるグレースフルラベリング $f$ が存在して
+\[
+                  D_{p+j}(f)=n-1-j\quad(0\le j<s) \tag{1}
+\]
+を満たすという命題を $G_s(n)$ と書く。$f$ に $\alpha$ 条件も課したものを $A_s(n)$ と書く。指定位置 $p$ ごとに $f$ を選び直してよい。道を反転すれば、全位置で昇順に置く問題も同値になる。上位 $s$ 個の重みを任意の順に並べる問題は扱わない。
+
+\boldink{例}　$P_{10}$ で $s=2,\ p=3$ の場合、次のラベルが使える。円内は頂点ラベル、辺に添えた数は重みである。
+\begin{center}
+\begin{tikzpicture}[x=1.54cm]
+\foreach \i/\x in {0/1,1/7,2/2,3/9,4/0,5/8,6/4,7/5,8/3,9/6}
+\node[draw=ink,circle,minimum size=7mm] (n\i) at (\i,0) {$\x$};
+\foreach \i/\j/\w in {0/1/6,1/2/5,2/3/7,5/6/4,6/7/1,7/8/2,8/9/3}
+\draw (n\i)--node[above]{\small $\w$}(n\j);
+\draw[ink,very thick] (n3)--node[above]{\bfseries 9}(n4);
+\draw[ink,very thick] (n4)--node[above]{\bfseries 8}(n5);
+\end{tikzpicture}
+\end{center}
+$t=5$ で両群が交互に現れる。従ってこれは $\alpha$ 版の実現例でもある。
+
+\newpage
+\fontsize{11.4}{19}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{2　分類定理}
+
+\boldink{定理 1}　$2\le s\le10$、$n\ge s+1$ とする。次の表の各欄は、対応する命題が成立する頂点数 $n$ の全体である。$[b,\infty)$ は $b$ 以上の整数の集合とする。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}cll@{}}\toprule
+$s$ & $\alpha$ 版　$A_s(n)$ & 通常版　$G_s(n)$\\\midrule
+2 & $\{3,10\}\cup[12,\infty)$ & $\{3,6\}\cup[8,\infty)$\\
+3 & $\{4\}\cup[12,\infty)$ & $\{4,6\}\cup[9,\infty)$\\
+4 & $\{5\}\cup[15,\infty)$ & $\{5\}\cup[10,\infty)$\\
+5 & $\{6\}\cup[17,\infty)$ & $\{6\}\cup[11,\infty)$\\
+6 & $\{7,19\}\cup[21,\infty)$ & $\{7\}\cup[11,\infty)$\\
+7 & $\{8\}\cup[23,\infty)$ & $\{8\}\cup[12,\infty)$\\
+8 & $\{9,25\}\cup[27,\infty)$ & $\{9\}\cup[15,\infty)$\\
+9 & $\{10\}\cup[29,\infty)$ & $\{10\}\cup[15,\infty)$\\
+10 & $\{11,31\}\cup[33,\infty)$ & $\{11\}\cup[17,\infty)$\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\boldink{系 2}　奇数 $n\ge3$ のとき、任意の順序付き隣接 2 辺に最大・第 2 最大の重みを指定できる $\alpha$ ラベリングが存在するための必要十分条件は
+\[
+                            n=3\quad\text{または}\quad n\ge13
+\]
+である。実際、表の第 1 行を奇数に制限し、指定順に応じて道の向きを選べばよい。$n=11$ では $p=3$ が実現できず、奇数に限ったときの連続的な成立の閾値は 13 である。
+
+\boldink{成立が途切れる例}　$s=6$ の行に注目する。$n=19$ の $p=1$ では、例えば
+\[
+ (6,18,0,17,1,16,2,15,9,10,8,11,7,12,5,13,4,14,3)
+\]
+が使える。先頭の差 12 に続いて $18,17,16,15,14,13$ が並び、残りは $6,1,2,3,4,5,7,8,9,10,11$ となる。$n=20$ では同じ $p=1$ が不可能となることを第 4 節で示す。
+
+\boldink{証明の構成}　まず (1) が指定区間のラベルを決めることを示す。次に $\alpha$ 版を隣接和の問題に直し、端点から必要条件を得る。第 5、6 節では延長構成により無限に多くの頂点数を有限個の計算に帰着する。第 7 節で残りの有限の場合を扱い、定理 1 の証明を閉じる。
+
+\newpage
+\fontsize{11.8}{21}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{3　指定区間のラベルと順位列}
+
+\boldink{補題 3}　(1) を満たすラベリングは、必要なら $f$ を $n-1-f$ に替えることで、指定区間上で次の形にできる。
+\[
+ f(p+j)=\begin{cases}j/2&j\text{ が偶数},\\
+ n-1-\lfloor j/2\rfloor&j\text{ が奇数}\end{cases}
+ \qquad(0\le j\le s). \tag{2}
+\]
+\boldink{証明}　最大の差は 0 と $n-1$ の間に限られ、相補によって $f(p)=0$ とできる。指定区間だけを左から順に読む。現在のラベルと、指定区間を読む過程でまだ使っていない全ラベルは整数区間をなし、現在のラベルはその一端にある。必要な差はこの区間の幅に等しいので他端を選ぶほかない。現頂点を除くと幅が 1 減るから、同じ議論が最後まで続く。\q
+
+\boldink{命題 4（通常版の下界）}　$s\ge2,\ n\ge s+2$ とする。$p=1$ で (1) が実現できれば
+\[
+                         n\ge s+\lfloor s/2\rfloor+2. \tag{3}
+\]
+実際、(2) により $[0,\lfloor s/2\rfloor]$ は使用済みなので $f(0)\ge\lfloor s/2\rfloor+1$。他方、辺 0 の重みは $f(0)$ に等しく、指定した $s$ 個の重みを避けるため $f(0)\le n-s-1$ となる。\q
+
+\boldink{順位列への変換}　$\alpha$ ラベリングに対し、低い側では $w_i=f(i)$、高い側では $w_i=n-1-f(i)$ とする。各側のラベルを外端から数えた順位である。このとき次の 2 条件が成立する。
+\par (i) 偶数位置と奇数位置のそれぞれで、順位は 0 からその位置数より 1 小さい整数までをちょうど 1 回ずつ取る。
+\par (ii) 隣接和 $w_i+w_{i+1}$ は $[0,n-2]$ の順列である。
+
+実際、低い側と高い側は交互で、$D_i(f)=n-1-w_i-w_{i+1}$ である。逆に (i)、(ii) を満たす列から、偶数位置に $w_i$、奇数位置に $n-1-w_i$ を置けば、境界 $t=\lceil n/2\rceil$ の $\alpha$ ラベリングを得る。以下、この 2 条件を満たす列を順位列と呼ぶ。
+
+(1) は指定位置からの隣接和が $0,1,\ldots,s-1$ となることに等しい。最初の和が 0 なので最初の 2 項はともに 0 であり、次の項を順に決めると
+\[
+                    w_{p+j}=\lfloor j/2\rfloor\qquad(0\le j\le s). \tag{4}
+\]
+特に $n=s+1$ なら (4) 自体が順位列であり、両版で全位置指定が成立する。
+
+\newpage
+\fontsize{12}{22}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{4　両端の順位から得られる必要条件}
+
+\boldink{補題 5（端点の和）}　長さ $n$ の順位列の両端は
+\[
+              w_0+w_{n-1}=\left\lfloor\frac{n-1}{2}\right\rfloor=:t_n \tag{5}
+\]
+を満たす。
+
+\boldink{証明}　条件 (i) から $2w_i+(i\bmod 2)$ は $[0,n-1]$ の順列である。従って
+\[
+ 2\sum_{i=0}^{n-1}w_i=\frac{n(n-1)}2-\left\lfloor\frac n2\right\rfloor.
+\]
+ここから (ii) による隣接和の総和 $(n-1)(n-2)/2$ を引けば、両端の項だけが 1 回ずつ残る。\q
+
+\boldink{定理 6}　$s\ge2,\ n\ge s+2$ とする。$\alpha$ 版で $p=1$ が実現できるなら
+\[
+ n\ge
+ \begin{cases}
+ 3s+1+(s\bmod2)& n\text{ が奇数},\\
+ 3s+4-(s\bmod2)& n\text{ が偶数}.
+ \end{cases} \tag{6}
+\]
+
+\boldink{証明}　$w_1=0$ なので、辺 0 の和は $w_0$ である。この値は指定区間の和 $0,\ldots,s-1$ と重ならず、$w_0\ge s$ を得る。(5) より $n\ge2s+1>s+2$。従って右端は指定区間の外にある。
+
+$y=w_{n-1}$ とし、$j=2y+(n\bmod2)$ とおく。もし $j\le s$ なら、位置 $1+j$ は右端 $n-1$ と同じ偶奇で、(4) により $w_{1+j}=y$ となる。これは条件 (i) に反する。従って
+\[
+                   2y+(n\bmod2)>s,\qquad y\le t_n-s .
+\]
+$n=2h+1$ なら $y\ge\lceil s/2\rceil$ かつ $y\le h-s$。$n=2h$ なら $y\ge\lfloor s/2\rfloor+1$ かつ $y\le h-1-s$ である。それぞれ整理すると (6) を得る。\q
+
+\boldink{閾値への帰結}　$N_s=3s+3-(s\bmod2)$ とおく。$N_s-1$ は偶数であり、(6) に 2 足りない。従って $A_s(N_s-1)$ は必ず偽である。$s=6$ の場合、偶数には $n\ge22$ が必要であり、20 頂点での失敗を説明できる。
+
+$s+1<n<N_s$ に限れば、(6) を満たす候補は偶数 $s$ のときの $n=3s+1$ だけである。$s=4$ ではこの候補 $n=13$ も別の位置で失敗する。第 7 節でその位置と検査手順を示す。
+
+\newpage
+\fontsize{11.5}{20.5}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{5　指定区間を保つ延長構成}
+
+順位列を長くしても、既存部分の隣接和が変わらなければ (1) は新しい頂点数に対して成立する。本節では、そのような延長の十分条件を与える。
+
+\boldink{補題 7（右への接続）}　長さ $n$ の順位列 $w$ の末項を $y$ とする。長さ $2b$ の順位列 $u$ が $u_0=t_n-y$ を満たすとき、$w$ の後ろに $2b$ 項を追加できる。
+
+\boldink{証明}　$u_j$ に、旧位置 $0,\ldots,n-1$ のうち新位置 $n+j$ と偶奇の等しいものの数を足す。偶数位置なら $\lceil n/2\rceil$、奇数位置なら $\lfloor n/2\rfloor$ を加えることになる。各側の順位は連続し、接続辺の和は
+\[
+ y+u_0+\lfloor n/2\rfloor=t_n+\lfloor n/2\rfloor=n-1 .
+\]
+追加部分の内部和はそれぞれ元の和に $n$ を加えた値で、$[n,n+2b-2]$ を覆う。旧部分の和 $[0,n-2]$ と合わせてすべての和が揃う。\q
+
+\boldink{補題 8（始項の選択、[3, 補題 5.5]）}　$0\le x<b$ のとき、長さ $2b$ で両端が順に $x,b-1-x$ である順位列が存在する。
+
+\boldink{証明}　これは Kotzig の結果を順位列で表したものである。ここでは $b$ に関する強い帰納法で示す。順位列は反転しても順位列なので $2x\le b-1$ としてよい。$b=2x+1$ なら
+\[
+ u_i=\begin{cases}
+ x+\lceil i/2\rceil&0\le i\le2x,\\
+ \lfloor(i-2x-1)/2\rfloor&2x+1\le i\le4x+1
+ \end{cases}
+\]
+とする。各偶奇で $[0,2x]$ を 1 回ずつ使い、隣接和は $2x+1$ から $4x$、次に $2x$、最後に 0 から $2x-1$ の順である。$x=0$ では列は $(0,0)$ となる。
+
+$b>2x+1$ ならまず $(x,x,x-1,x-1,\ldots,0,0)$ を取る。この列の隣接和は $2x$ から 0 まで降順で、末項は 0 である。$x<b-x-1$ なので帰納法で長さ $2(b-x-1)$、初項 $x$ の列が得られる。補題 7 の条件を満たすから接続でき、末項は (5) で決まる。\q
+
+\boldink{系 9（両端への延長）}　両端が $x,y$ の順位列に左 $2a$ 項、次に右 $2b$ 項を追加するには
+\[
+        (a=0\ \text{または}\ a>y),\qquad
+        (b=0\ \text{または}\ b>a+x) \tag{7}
+\]
+で十分である。実際、反転して補題 7 を使うと必要な初項は $t_n-x=y$。左への追加後は右端が $y$ のまま、端点和が $t_n+a$ となるため、次に必要な初項は $a+x$ となる。右を先にする場合は $a,b$ と $x,y$ をそれぞれ交換すればよい。
+
+\newpage
+\fontsize{11.6}{21}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{6　無限範囲を覆う計算機援用証明}
+
+$s=3$ では $B_s=12$、$4\le s\le10$ では $B_s=N_s$ とおく。ここでは $n\ge B_s$ に対する $A_s(n)$ を示す。指定区間の左右に残る辺数を $L=p,\ R=n-1-s-p$ とすれば、対象は $L+R\ge T=B_s-s-1$ である。
+
+\boldink{領域の分割}　左右のどちらが短いかを固定する。短い方が 40 未満ならその値を $m$ として $u=0$ とする。40 以上なら同じ偶奇の $m\in\{40,41\}$ を選び、短い方を $m+2u$ と書く。長い方からも $2u$ を引く。残りは必ず $\max(m,T-m)$ 以上である。実際、$u>0$ なら $m\ge40>T$、$u=0$ なら和の条件から従う。
+
+残りの偶奇を固定し、$\max(m,T-m)$ 以上でその偶奇となる最小値から $j$ を 2 刻みで調べる。各行は短い側 $m+2u$、長い側 $j+2u+2v$ を扱う。まずすべての $v\ge0$ を扱えるか調べ、成功すればその偶奇を終える。できなければ $v=0$ だけを証明し、次の $j$ に進む。
+
+\boldink{各行の判定}　出発列の指定区間の左右に残る辺数を $P,Q$ とする。左右を元の順に戻し、$a=(L-P)/2,\ b=(R-Q)/2$ を計算する。両者が非負整数で、いずれかの接続順で (7) が全域で成立すればよい。$a,b$ は $u,v$ の整数係数の一次式である。例えば $b$ が恒等的に 0 でなければ、$b-a-x$ の定数項が正で、自由な各変数の係数が非負であることを要求する。第 1 の条件にも同じ判定を行う。十分条件を使うため、ある列で判定に失敗した場合は別の列も調べる。
+
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+$s$ & 出発列数 & 最大列長 & 検査した行数 & 最大の $j$\\\midrule
+3&76&22&211&42\\
+4&91&27&226&42\\
+5&118&30&243&42\\
+6&124&34&243&42\\
+7&150&38&260&42\\
+8&157&44&270&42\\
+9&196&48&291&42\\
+10&189&63&291&44\\\bottomrule
+\end{tabular}
+\end{center}
+各出発列について (i)、(ii)、(4) を直接確認した。各 $s$ で左右 2 通り、$m=0,\ldots,41$、偶奇 2 通りの計 168 組がすべて、任意の $v$ を許す行で終了した。従って $n$ に上限はない。表の合計は出発列 1,101 個、検査行 2,035 行である。出発列の個数の最小性は主張しない。
+
+\newpage
+\fontsize{11.5}{20}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{7　有限の場合と分類の完成}
+
+\boldink{$s=2$ の延長}　$n\ge12$ では、$p+3<n$ なら $A_3(n)$ の最初の 2 辺を使える。最後の位置 $p=n-3$ では、偶数 $n$ なら $(1,2,2,0,0,1)$ に左から $n-6$ 項、奇数 $n$ なら $(0,0,1)$ に左から $n-3$ 項を足す。両方とも (7) を満たす。これで $n\ge12$ の $A_2(n)$ も示された。
+
+\boldink{$\alpha$ 版の残り}　$n=s+1$ は (4) で済む。これと第 6 節および直前の結果を除き、(6) を通る成功例は $(s,n)=(2,10),(6,19),(8,25),(10,31)$ である。各組につき $n-s$ 個の開始位置すべてに対し順位列を直接検査した。残る不成立例を次に示す。指定部分を (4) で固定し、左へ 1 項ずつ、次に右へ 1 項ずつ埋める。該当する偶奇で未使用の全順位を試し、新しい和が $[0,n-2]$ の未使用値となる場合に限り進む。
+\begin{center}
+\begin{tabular}{rrrl}\toprule
+$s$&$n$&$p$&1 項ずつ追加した後に残る部分列数\\\midrule
+2&7&2&$1,2,0,0$\\
+2&9&1&$3,6,9,12,5,0$\\
+2&11&3&$4,12,42,65,58,41,10,0$\\
+3&11&3&$3,9,24,25,18,3,0$\\
+4&13&6&$2,8,23,53,54,39,9,0$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\boldink{通常版}　$\alpha$ 版の成功はそのまま使える。それ以外の成功欄については、各開始位置の実現列を調べた。不成立欄については次の表の位置で、(2) 以外のラベルを左、右の順に全探索した。使用済みのラベルや重みを使う枝だけを除く。各行の右欄は中央欄の $n$ を小さい順に並べたときの失敗位置である。
+\begin{center}\small
+\begin{tabular}{ccl@{\hspace{10mm}}ccl}\toprule
+$s$&$n$&$p$&$s$&$n$&$p$\\\midrule
+2&$4,5,7$&$1,1,2$&7&$9$～$11$&$1,1,1$\\
+3&$5,7,8$&$1,2,2$&8&$10$～$14$&$1,1,1,1,3$\\
+4&$6$～$9$&$1,1,2,2$&9&$11$～$14$&$1,1,1,1$\\
+5&$7$～$10$&$1,1,2,2$&10&$12$～$16$&$1,1,1,1,1$\\
+6&$8$～$10$&$1,1,1$&&&\\\bottomrule
+\end{tabular}
+\end{center}
+いずれも完成列数は 0 である。各 $n$ について全位置の実現または少なくとも 1 位置の不成立が確定し、定理 1 が従う。\q
+
+\newpage
+\fontsize{12}{22}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{8　個別の指定と同時指定}
+
+$P_5,P_7$ では、次の 3 条件がいずれも通常版で成立する。
+\par (i) 任意の頂点に、指定した 0 または 1 を置ける。
+\par (ii) 任意の辺に、指定した $n-1$ または $n-2$ の重みを与えられる。
+\par (iii) 距離 2 の任意の順序付き頂点対に 0 と 1 を同時に置ける。
+
+しかし、どちらの道でも $G_2(n)$ は成立しない。全順列から隣接絶対差が相異なるものを抽出すると、$P_5$ では 8 列、$P_7$ では 32 列が残る。各条件で指定位置と値の組を列挙し、少なくとも 1 列が各組を実現することを確認した。一方、重みを $n-1,n-2$ と続けて置けない開始位置はそれぞれ $p=1,2$ のみである。
+
+この違いは、距離 2 の両端を指定しても中間頂点の値までは定まらないことに由来する。例えば $P_5$ の順列 $(4,0,3,1,2)$ は位置 1 と 3 に 0 と 1 を持つが、間のラベルは 3 であり、そこでの 2 つの差は 3 と 2 である。
+
+\secx{9　一般の長さに対する予想}
+
+\boldink{予想（十分性は $s\ge11$ で未証明）}　すべての $s\ge5$ と $n\ge s+1$ について
+\[
+ A_s(n)\ \Longleftrightarrow\
+ (n=s+1)\ \lor\ (s\text{ が偶数かつ }n=3s+1)\
+ \lor\ (n\ge 3s+3-(s\bmod2)).
+\]
+必要性は定理 6 から従う。十分性は $5\le s\le10$ で定理 1 によって成立する。$s=4$ まで広げると $P_{13}$ の開始位置 6 が反例になる。
+
+第 6 節では $s$ を固定した後に出発列を選んだ。この議論を一般化するには、指定区間の左右の長さと偶奇に応じ、(7) を満たす出発列を $s$ から一様に構成する必要がある。本稿の方法だけでは、任意の $s$ でやがてすべての頂点数が成功することもまだ従わない。
+
+\boldink{通常版に残る問い}　(3) の下界を満たす最小の $n$ と、以後ずっと $G_s(n)$ が成立する閾値との差は、$s=6,7,9,10$ で 0、$s=8$ で 1 である。$s$ が大きくなるとこの差は有界にとどまるだろうか。ここでの比較は孤立した成功例 $n=s+1$ を除いている。
+
+\newpage
+\fontsize{10.6}{16.8}\selectfont
+\secx{10　実現例・検証範囲・関連研究}
+
+\boldink{10 頂点の全開始位置}　$A_2(10)$ を示す 8 列を掲げる。各文字は頂点ラベル 1 個を表す。どの列も 5 未満と 5 以上が交互に現れ、辺 $p,p+1$ の差は順に 9 と 8 になる。
+\begin{center}
+\begin{tabular}{cl@{\hspace{16mm}}cl}\toprule
+$p$&ラベル列&$p$&ラベル列\\\midrule
+0&\texttt{0918273645}&4&\texttt{3547091628}\\
+1&\texttt{2908364517}&5&\texttt{2635490817}\\
+2&\texttt{3709164528}&6&\texttt{3547260918}\\
+3&\texttt{1729084536}&7&\texttt{3645172908}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\boldink{再検査の方法}　第 6 節の出発列を、指定開始位置とともに付属データに収録した。まず各列で (i)、(ii)、(4) を確認する。次に各行について、指定区間の左右に残る辺数と両端の順位から (7) を照合する。自由に増やせる変数の係数と定数項を検査するので、特定の頂点数で探索を打ち切る必要はない。第 7 節の不成立例は、指定部分を固定した全探索でも確認した。
+
+\boldink{Lean 4 による形式化}　頂点ラベルを自然数上の関数で表し、$0\le i<n$ の範囲でラベルの上限と単射性を要求した。これによりラベルは $[0,n-1]$ を過不足なく覆う。隣接差は正で $n-1$ 以下なので、辺の範囲での単射性から重みの全射性も従う。開始位置を量化する \texttt{PathAudit.AllAt} は、各位置に対して実現列の存在を要求する。
+
+Lean 4.38.0-rc2 で 11 ファイルの検査が通過した。定理 1 に対応する 18 個の同値命題のうち、$s=2,3$ の 4 件は \texttt{PathClassification.lean}、$4\le s\le10$ の 14 件は各 \texttt{Runs} ファイルの \texttt{alpha} と \texttt{ordinary} にある。第 6 節の表は Python による別集計である。$s=3$ における短い側の基準値は、Lean では 20、表では他の行とそろえて 40 とした。第 9 節の一般予想はこの検査に含まれない。
+
+\boldink{関連研究}　Cattell [1] は道の頂点へのラベル指定を、Hicks ら [2, 補題 4.5] は最初の絶対差の指定を扱った。Ollis [3, 補題 5.5] が Kotzig に帰している始項指定の結果を、本稿では補題 8 として用いた。順列の列挙法については [4] を参照されたい。内部の連続指定には位置を保つ操作が要る。例えば $(0,4,1,3,2)$ を左に 1 項巡回移動すると差が $3,2,1,2$ となり、重複が生じる。
+
+\boldink{生成 AI の利用}　課題の選択と手元での検査は研究者本人が行った。問題の具体化、証明探索、形式化、計算、文献調査、執筆は主に生成 AI（OpenAI ChatGPT）が担った。結果の優先性は未確認である。
+
+\par\smallskip{\large\boldink{参考文献}}\par
+{\small
+[1] R. Cattell. \href{https://doi.org/10.1016/j.disc.2007.03.046}{Graceful labellings of paths}. Discrete Mathematics 307 (2007), 3161–3176.\par
+[2] J. Hicks, M. A. Ollis and J. R. Schmitt. Distinct partial sums in cyclic groups: polynomial method and constructive approaches. \href{https://arxiv.org/abs/1809.02684}{arXiv:1809.02684} (2018).\par
+[3] M. A. Ollis. Sequences in dihedral groups with distinct partial products. \href{https://arxiv.org/abs/1904.07646}{arXiv:1904.07646} (2019).\par
+[4] M. Adamaszek. Efficient enumeration of graceful permutations. \href{https://arxiv.org/abs/math/0608513}{arXiv:math/0608513} (2006).\par}
+\end{document}
