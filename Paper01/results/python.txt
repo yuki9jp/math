@@ -1,0 +1,7 @@
+AllDepth passed 2988 cases.
+Minimum 1 5 8
+Minimum 1 6 9
+Minimum 2 5 10
+Minimum 2 6 11
+Minimum 3 5 12
+Minimum 3 6 13
