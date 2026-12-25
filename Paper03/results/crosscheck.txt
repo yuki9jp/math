@@ -1,0 +1,1 @@
+OK: 18 table cells, 9 explicit labellings, 1101 seeds, 2035 domains, 1344 tails.
