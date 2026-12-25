@@ -1,0 +1,6 @@
+SpiderFinite.certify (L codes : List Nat)
+  (ok : ((sites L).all fun i => decide (gracefulAt L i (decode L (codes.getD i 0)))) = true) : Covered L
+'SpiderFinite.certify' depends on axioms: [propext, Quot.sound]
+SpiderFinite.allSites (L : List Nat) (h : Covered L) (ne : L ≠ [1, 1, 1, 1, 3]) (i : Nat) :
+  i ≤ L.sum → ∃ f, gracefulAt L i f
+'SpiderFinite.allSites' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,154 @@
+整合性・依存順 OK  36 + 180 files（Lean 実行前）
+開始 version4.19.0  (時間制限なし)
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+[1/36] Spider
+開始 Spider  (時間制限なし)
+Passed: Spider
+[2/36] Families
+開始 Families  (時間制限なし)
+Passed: Families
+[3/36] Fill
+開始 Fill  (時間制限なし)
+Passed: Fill
+[4/36] Lift
+開始 Lift  (時間制限なし)
+Passed: Lift
+[5/36] Check
+開始 Check  (時間制限なし)
+Passed: Check
+[6/36] Two
+開始 Two  (時間制限なし)
+Two 15秒  状態 / 累積CPU時間 / CPU% / RSS(KB)  S 00:00:34  232 601172
+Spider.length_two [propext, Classical.choice, Quot.sound]
+Passed: Two
+[7/36] Rank
+開始 Rank  (時間制限なし)
+Passed: Rank
+[8/36] L3
+開始 L3  (時間制限なし)
+Spider.length_3 [propext, Classical.choice, Quot.sound]
+Passed: L3
+[9/36] L4
+開始 L4  (時間制限なし)
+Spider.length_4 [propext, Classical.choice, Quot.sound]
+Passed: L4
+[10/36] L5
+開始 L5  (時間制限なし)
+Spider.length_5 [propext, Classical.choice, Quot.sound]
+Passed: L5
+[11/36] L6
+開始 L6  (時間制限なし)
+Spider.length_6 [propext, Classical.choice, Quot.sound]
+Passed: L6
+[12/36] L7
+開始 L7  (時間制限なし)
+Spider.length_7 [propext, Classical.choice, Quot.sound]
+Passed: L7
+[13/36] L8
+開始 L8  (時間制限なし)
+Spider.length_8 [propext, Classical.choice, Quot.sound]
+Passed: L8
+[14/36] L9
+開始 L9  (時間制限なし)
+Spider.length_9 [propext, Classical.choice, Quot.sound]
+Passed: L9
+[15/36] L10
+開始 L10  (時間制限なし)
+Spider.length_10 [propext, Classical.choice, Quot.sound]
+Passed: L10
+[16/36] L11
+開始 L11  (時間制限なし)
+Spider.length_11 [propext, Classical.choice, Quot.sound]
+Passed: L11
+[17/36] L12
+開始 L12  (時間制限なし)
+Spider.length_12 [propext, Classical.choice, Quot.sound]
+Passed: L12
+[18/36] L13
+開始 L13  (時間制限なし)
+Spider.length_13 [propext, Classical.choice, Quot.sound]
+Passed: L13
+[19/36] L14
+開始 L14  (時間制限なし)
+L14 15秒  状態 / 累積CPU時間 / CPU% / RSS(KB)  S 00:00:16  111 895068
+Spider.length_14 [propext, Classical.choice, Quot.sound]
+Passed: L14
+[20/36] L15
+開始 L15  (時間制限なし)
+L15 15秒  状態 / 累積CPU時間 / CPU% / RSS(KB)  S 00:00:16  108 865564
+Spider.length_15 [propext, Classical.choice, Quot.sound]
+Passed: L15
+[21/36] L16
+開始 L16  (時間制限なし)
+L16 15秒  状態 / 累積CPU時間 / CPU% / RSS(KB)  S 00:00:17  113 984636
+Spider.length_16 [propext, Classical.choice, Quot.sound]
+Passed: L16
+[22/36] L17
+開始 L17  (時間制限なし)
+L17 15秒  状態 / 累積CPU時間 / CPU% / RSS(KB)  S 00:00:17  113 1011272
+Spider.length_17 [propext, Classical.choice, Quot.sound]
+Passed: L17
+[23/36] L18
+開始 L18  (時間制限なし)
+L18 15秒  状態 / 累積CPU時間 / CPU% / RSS(KB)  S 00:00:17  116 1008488
+L18 30秒  状態 / 累積CPU時間 / CPU% / RSS(KB)  S 00:00:32  108 1339560
+Spider.length_18 [propext, Classical.choice, Quot.sound]
+Passed: L18
+[24/36] Mark
+開始 Mark  (時間制限なし)
+Passed: Mark
+[25/36] Long
+開始 Long  (時間制限なし)
+Spider.longMark [propext, Quot.sound]
+Passed: Long
+[26/36] Alpha
+開始 Alpha  (時間制限なし)
+Passed: Alpha
+[27/36] First
+開始 First  (時間制限なし)
+First 15秒  状態 / 累積CPU時間 / CPU% / RSS(KB)  R 00:00:27  184 926368
+Spider.firstAll [propext, Classical.choice, Quot.sound]
+Passed: First
+[28/36] Double
+開始 Double  (時間制限なし)
+Passed: Double
+[29/36] Cross
+開始 Cross  (時間制限なし)
+Passed: Cross
+[30/36] Center
+開始 Center  (時間制限なし)
+Center 15秒  状態 / 累積CPU時間 / CPU% / RSS(KB)  S 00:00:32  216 969804
+Center 30秒  状態 / 累積CPU時間 / CPU% / RSS(KB)  S 00:00:48  162 898132
+Spider.hub [propext, Classical.choice, Quot.sound]
+Passed: Center
+[31/36] Final
+開始 Final  (時間制限なし)
+Spider.ordered_adjacent_edges [propext, Classical.choice, Quot.sound]
+Passed: Final
+[32/36] Audit
+開始 Audit  (時間制限なし)
+Spider.ordered_bijections [propext, Classical.choice, Quot.sound]
+Passed: Audit
+[33/36] SpiderConsequences
+開始 SpiderConsequences  (時間制限なし)
+Spider.mirrorGood [propext, Classical.choice, Quot.sound]
+Spider.tripleLabels [propext, Classical.choice, Quot.sound]
+Spider.oneAt [propext, Classical.choice, Quot.sound]
+Passed: SpiderConsequences
+[34/36] ThreeArms
+開始 ThreeArms  (時間制限なし)
+ThreeArms.localSwitch [propext, Quot.sound]
+Passed: ThreeArms
+[35/36] OrbitBound
+開始 OrbitBound  (時間制限なし)
+Spider.OrbitBound.uniqueCode []
+Spider.OrbitBound.realizeCode [propext, Classical.choice, Quot.sound]
+Spider.OrbitBound.many [propext, Classical.choice, Quot.sound]
+Passed: OrbitBound
+[36/36] PaperTwo
+開始 PaperTwo  (時間制限なし)
+Spider.zeroAt [propext, Classical.choice, Quot.sound]
+Spider.edgeEnds [propext, Classical.choice, Quot.sound]
+Passed: PaperTwo
+PAPER02 MAIN OK (36/36)
+Report: /home/agent/Paper02_log_rcub5izz/report.txt
