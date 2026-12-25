@@ -1,0 +1,7 @@
+RatioCheck.lean:10:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+Displacement.ratioLimit (d : ℕ → ℕ) (pos : ∀ (m : ℕ), 1 ≤ d m) (small : ∀ (C : ℕ), ∃ N, ∀ m ≥ N, C * d m ≤ m * m) :
+  Tendsto (fun m => ↑(M m (d m)) / (2 * ↑m)) atTop (𝓝 1)
+'Displacement.ratioLimit' depends on axioms: [propext, Classical.choice, Quot.sound]

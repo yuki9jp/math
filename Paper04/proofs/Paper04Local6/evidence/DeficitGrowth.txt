@@ -1,0 +1,18 @@
+Displacement.Data.central (P : Data) (i j v w : Bool) (e f : List Ed) (I : i ≠ v) (J : j ≠ w) (E : P.rest 0 i j e)
+  (F : P.rest 0 v w f) : Data.gain i j ≤ missing f e
+'Displacement.Data.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+Displacement.coreBound (m d : ℕ) (h : ℤ) {b : ℕ} (C : Core (↑d) h b) (hm : h + 1 ≤ ↑m) : 2 * ↑m + ↑b ≤ ↑(M m d) + 2 * h
+'Displacement.coreBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Displacement.Data.barrier (P : Data) {s : Bool} (H : P.Seed s) (k r : ℕ)
+  (hr : r < 2 * k + 2 + if s = true then 2 else 4) : ∃ e f, P.vertex k e ∧ P.vertex k f ∧ ¬P.Path k r e f
+'Displacement.Data.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Displacement.generalCore (g t : ℤ) (ht : 1 ≤ t) (hg : 2 * t + 1 ≤ g) : Core (t * t + g + 1) (2 * g + t) 4
+'Displacement.generalCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Displacement.M_le (m d : ℕ) : M m d ≤ 2 * m
+'Displacement.M_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Displacement.quantitative (m d u : ℕ) (lo : 5 ≤ d) (a : u * u ≤ d - 1) (b : d - 1 < (u + 1) * (u + 1))
+  (size : 18 * u ≤ 2 * m + 4) : 2 * m + 10 ≤ M m d + 18 * u
+'Displacement.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Displacement.subquadratic (d : ℕ → ℕ) (pos : ∀ (m : ℕ), 1 ≤ d m) (small : ∀ (C : ℕ), ∃ N, ∀ m ≥ N, C * d m ≤ m * m)
+  (E : ℕ) : ∃ N, ∀ m ≥ N, E * (2 * m - M m (d m)) ≤ 2 * m
+'Displacement.subquadratic' depends on axioms: [propext, Classical.choice, Quot.sound]

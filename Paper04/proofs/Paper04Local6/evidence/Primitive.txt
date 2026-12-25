@@ -1,0 +1,10 @@
+DisplacementGap.forbidden (m : ℕ) (hm : 3 ≤ m) (f : Equiv.Perm (Fin (2 * m + 1)))
+  (h : ∀ (i : Fin (2 * m + 1)), ↑(f i) + m = ↑i ∨ ↑(f i) = ↑i + (m - 1) ∨ ↑(f i) = ↑i + m) : False
+'DisplacementGap.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+DisplacementGap.zeroSum (m : ℤ) : m + m * (m - 1) + m * -m = 0
+'DisplacementGap.zeroSum' depends on axioms: [propext, Quot.sound]
+DisplacementGap.primitive (m : ℕ) (hm : 3 ≤ m) : m.Coprime (m - 1)
+'DisplacementGap.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+DisplacementGap.properMajorization (m h : ℤ) (hm : 3 ≤ m) (h1 : 1 ≤ h) (h2 : h ≤ 2 * m) :
+  prefixSum m h < h * (2 * m + 1 - h)
+'DisplacementGap.properMajorization' depends on axioms: [propext, Classical.choice, Quot.sound]

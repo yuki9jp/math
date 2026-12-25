@@ -1,0 +1,124 @@
+原本4ファイルの照合 OK / 22宣言 / Lean 実行前
+開始 version1  (時間制限なし)
+Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+A  欠損2の連結閾値 (Std)
+[A 1/12] DStart
+開始 DStart  (時間制限なし)
+Passed: DStart
+[A 2/12] DPeel
+開始 DPeel  (時間制限なし)
+Passed: DPeel
+[A 3/12] DCore
+開始 DCore  (時間制限なし)
+Passed: DCore
+[A 4/12] DCase00
+開始 DCase00  (時間制限なし)
+Passed: DCase00
+[A 5/12] DCase01
+開始 DCase01  (時間制限なし)
+Passed: DCase01
+[A 6/12] DCase10
+開始 DCase10  (時間制限なし)
+Passed: DCase10
+[A 7/12] DCase11
+開始 DCase11  (時間制限なし)
+Passed: DCase11
+[A 8/12] DBase
+開始 DBase  (時間制限なし)
+Passed: DBase
+[A 9/12] DBound
+開始 DBound  (時間制限なし)
+Passed: DBound
+[A 10/12] DSide
+開始 DSide  (時間制限なし)
+Passed: DSide
+[A 11/12] DMissing
+開始 DMissing  (時間制限なし)
+Passed: DMissing
+[A 12/12] DeficitTwoFull
+開始 DeficitTwoFull  (時間制限なし)
+'DeficitTwoFull.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeficitTwoFull.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeficitTwoFull.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeficitTwoFull.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeficitTwoFull.noOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeficitTwoFull.disconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed: DeficitTwoFull
+PAPER04 STD OK (6/6)
+Mathlib 3b556f815b813d7d43e156c4ffc2c07abb413ce0
+ローカルライブラリ準備完了 8 件
+B  定理2と系3の整数評価
+[B 1/14] GImports
+GImports 限定 import 34 件
+開始 GImports  (時間制限なし)
+Passed: GImports
+[B 2/14] GSetup
+開始 GSetup  (時間制限なし)
+Passed: GSetup
+[B 3/14] GPeel
+開始 GPeel  (時間制限なし)
+Passed: GPeel
+[B 4/14] GCentral
+開始 GCentral  (時間制限なし)
+Passed: GCentral
+[B 5/14] GFar
+開始 GFar  (時間制限なし)
+Passed: GFar
+[B 6/14] GBarrier
+開始 GBarrier  (時間制限なし)
+Passed: GBarrier
+[B 7/14] GTally
+開始 GTally  (時間制限なし)
+Passed: GTally
+[B 8/14] GBlocks
+開始 GBlocks  (時間制限なし)
+Passed: GBlocks
+[B 9/14] GStrip
+開始 GStrip  (時間制限なし)
+Passed: GStrip
+[B 10/14] GSmall
+開始 GSmall  (時間制限なし)
+GSmall 15秒  状態 / 累積CPU時間 / CPU% / RSS(KB)  S 00:00:14 99.6 1879360
+GSmall 30秒  状態 / 累積CPU時間 / CPU% / RSS(KB)  S 00:00:29 99.7 2144380
+Passed: GSmall
+[B 11/14] GSmall3
+開始 GSmall3  (時間制限なし)
+Passed: GSmall3
+[B 12/14] GKeepFour
+開始 GKeepFour  (時間制限なし)
+Passed: GKeepFour
+[B 13/14] GSmall4
+開始 GSmall4  (時間制限なし)
+Passed: GSmall4
+[B 14/14] DeficitGrowth
+開始 DeficitGrowth  (時間制限なし)
+'Displacement.Data.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Displacement.coreBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Displacement.Data.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Displacement.generalCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Displacement.M_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Displacement.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Displacement.subquadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed: DeficitGrowth
+C  定理1  M₂(2k+8) = 2k+8
+開始 Bridge  (時間制限なし)
+'Displacement.forgetEmpty' does not depend on any axioms
+'Displacement.sameMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Displacement.restoreEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Displacement.exactTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed: Bridge
+D  系3 実数の極限
+RatioCheck 限定 import 11 件
+開始 RatioCheck  (時間制限なし)
+'Displacement.ratioLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed: RatioCheck
+E  命題7 非対称変位
+Primitive 限定 import 34 件
+開始 Primitive  (時間制限なし)
+'DisplacementGap.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisplacementGap.zeroSum' depends on axioms: [propext, Quot.sound]
+'DisplacementGap.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisplacementGap.properMajorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed: Primitive
+PAPER04 LEAN OK (22/22)
+Report: ~/Paper04_log_ho7c_ufc/report.txt

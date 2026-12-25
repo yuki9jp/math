@@ -1,0 +1,23 @@
+declaration	axioms
+DeficitTwoFull.deficit	propext, Classical.choice, Quot.sound
+DeficitTwoFull.disconnected	propext, Classical.choice, Quot.sound
+DeficitTwoFull.noOverlap	propext, Classical.choice, Quot.sound
+DeficitTwoFull.partition	propext, Classical.choice, Quot.sound
+DeficitTwoFull.threshold	propext, Classical.choice, Quot.sound
+DeficitTwoFull.width	propext, Classical.choice, Quot.sound
+Displacement.Data.barrier	propext, Classical.choice, Quot.sound
+Displacement.Data.central	propext, Classical.choice, Quot.sound
+Displacement.M_le	propext, Classical.choice, Quot.sound
+Displacement.coreBound	propext, Classical.choice, Quot.sound
+Displacement.exactTwo	propext, Classical.choice, Quot.sound
+Displacement.forgetEmpty	none
+Displacement.generalCore	propext, Classical.choice, Quot.sound
+Displacement.quantitative	propext, Classical.choice, Quot.sound
+Displacement.ratioLimit	propext, Classical.choice, Quot.sound
+Displacement.restoreEmpty	propext, Classical.choice, Quot.sound
+Displacement.sameMissing	propext, Classical.choice, Quot.sound
+Displacement.subquadratic	propext, Classical.choice, Quot.sound
+DisplacementGap.forbidden	propext, Classical.choice, Quot.sound
+DisplacementGap.primitive	propext, Classical.choice, Quot.sound
+DisplacementGap.properMajorization	propext, Classical.choice, Quot.sound
+DisplacementGap.zeroSum	propext, Quot.sound

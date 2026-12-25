@@ -1,0 +1,16 @@
+GSmall4.lean:18:57: warning: This simp argument is unused:
+  X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dropAt, Y, Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+GSmall4.lean:27:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+GSmall4.lean:27:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+GSmall4.lean:27:66: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

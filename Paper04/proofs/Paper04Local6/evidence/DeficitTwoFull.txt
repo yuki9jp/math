@@ -1,0 +1,13 @@
+DeficitTwoFull.width (ds : List Int) (R C : Region) (e : List Ed) (h : real R C ds e) : e.length = 2 * ds.length
+'DeficitTwoFull.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeficitTwoFull.threshold (k r : Nat) : connectsAll k r ↔ 2 * k + 8 ≤ r
+'DeficitTwoFull.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeficitTwoFull.deficit (k : Nat) : (weights k).length = k + 4 ∧ (weights k).sum + 2 = (↑k + 4) * (↑k + 4)
+'DeficitTwoFull.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeficitTwoFull.partition (k : Nat) (e : List Ed) : vertex k e ↔ side k false e ∨ side k true e
+'DeficitTwoFull.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeficitTwoFull.noOverlap (k : Nat) (e f : List Ed) (A : side k false e) (B : side k true f) (z : Ed) (he : z ∈ e)
+  (hf : z ∈ f) : False
+'DeficitTwoFull.noOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeficitTwoFull.disconnected (k : Nat) : ∃ e f, vertex k e ∧ vertex k f ∧ ¬Walk k e f
+'DeficitTwoFull.disconnected' depends on axioms: [propext, Classical.choice, Quot.sound]

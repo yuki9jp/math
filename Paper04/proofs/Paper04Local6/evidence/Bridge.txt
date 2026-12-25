@@ -1,0 +1,10 @@
+Displacement.forgetEmpty {R C : Region} {A : List ℤ} {e : List Ed} (h : real R C A e) : DeficitTwoFull.real R C A e
+'Displacement.forgetEmpty' does not depend on any axioms
+Displacement.sameMissing (e f : List Ed) : missing f e = DeficitTwoFull.missing f e
+'Displacement.sameMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Displacement.restoreEmpty {A : List ℤ} {e : List Ed} {R C : Region} (S T : Finset ℤ) (r : ∀ (u : ℤ), R u ↔ u ∈ S)
+  (c : ∀ (u : ℤ), C u ↔ u ∈ T) (sr : #S = 2 * A.length) (st : #T = 2 * A.length) (h : DeficitTwoFull.real R C A e) :
+  real R C A e
+'Displacement.restoreEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Displacement.exactTwo (k : ℕ) : M (k + 4) 2 = 2 * (k + 4)
+'Displacement.exactTwo' depends on axioms: [propext, Classical.choice, Quot.sound]

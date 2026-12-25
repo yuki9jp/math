@@ -1,0 +1,318 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,xcolor,booktabs,tikz,fancyhdr,hyperref}
+\geometry{left=21mm,right=21mm,top=24mm,bottom=23mm,headheight=16pt,headsep=13pt,footskip=30pt}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.5pt
+\definecolor{ink}{HTML}{144C60}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={対称な変位多重集合をもつ順列の連結閾値}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}離散数学　／　順列と離散トモグラフィー}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿　04}
+\fancyfoot[L]{\small\sffamily\color{ink}対称な変位多重集合をもつ順列の連結閾値}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\quad /\quad 9}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\boldink}[1]{{\sffamily\bfseries\color{ink}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\raggedbottom\emergencystretch=25pt
+\newcommand{\secx}[1]{\par\medskip{\Large\boldink{#1}}\par}
+\newcommand{\q}{\hfill$\square$}
+\begin{document}
+\fontsize{11.5}{20}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+\vspace*{3mm}
+{\fontsize{19}{26}\selectfont\boldink{対称な変位多重集合をもつ順列の連結閾値}}\par
+{\large\boldink{欠損 2 での厳密値と正の劣二次欠損に対する漸近評価}}\par
+{\small\sffamily 2026 年 12 月 24 日　　改訂稿・査読前}\par\medskip
+
+\boldink{要旨}　順列の各行の変位 $f(x)-x$ の多重集合を保つとき、一度に何行の値を変更できれば、全ての実現を行き来できるか。本稿では正負対称で 0 を含まない変位多重集合を扱う。正の変位の和が最大値より 2 小さい場合、任意の偶数 $n\ge8$ に対し、実現がちょうど 4 個あり、二群の間で全 $n$ か所を同時に変更する必要がある例を構成する。さらに、最大値からの差が正で $o(n^2)$ なら、最悪の場合に必要な変更箇所数と $n$ の比は 1 に収束する。
+
+\secx{1　問題と主結果}
+$n=2m$、$I=[0,n-1]$ とし、区間は整数区間を表す。正整数を重複込みで $m$ 個含む多重集合 $S$ に対し、$I$ 上の順列 $f$ が
+\[
+ \{\!\{f(x)-x:x\in I\}\!\}=S\uplus(-S)
+\]
+を満たすとき、$f$ を $S$ の実現と呼ぶ。実現全体を $\mathcal F(S)$ と書く。正変位を与える行の集合を $P$、その像を $Q$ とすると、$\sum S=\sum Q-\sum P$ である。$P$ を下半分、$Q$ を上半分に取ったときの差は $m^2$ で、両半分の交換により達成できる。そこで $d=m^2-\sum S$ を欠損と定める。
+
+$\mathcal F(S)\ne\varnothing$ のとき、ハミング距離 $H(f,g)=|\{x:f(x)\ne g(x)\}|$ が $r$ 以下の異なる実現を結ぶ。このグラフが連結となる最小の非負整数 $r$ を $M(S)$、欠損 $d$ の実現可能な $S$ にわたる最大値を $M_d(n)$ とする。実現が一つなら $M(S)=0$、該当する $S$ がなければ $M_d(n)=0$ とする。
+
+例えば二つの実現の距離が $n$ でも、第三の実現を経由すれば各回の変更数を減らせるかもしれない。下界を示すには、途中でどの実現を経由しても避けられない変更を見つける必要がある。
+
+\boldink{定理 1}　全ての偶数 $n\ge8$ に対し $M_2(n)=n$ である。
+
+\boldink{定理 2}　$d\ge5$、$u=\lfloor\sqrt{d-1}\rfloor$ とする。偶数 $n\ge18u-4$ では欠損 $d$ の実現が存在し、
+\[
+                     n-18u+10\le M_d(n)\le n .
+\]
+\boldink{系 3}　偶数 $n$ に沿って正整数 $d(n)$ が $o(n^2)$ ならば、十分大きい $n$ で実現が存在し、次の極限が成り立つ。
+\[ M_{d(n)}(n)/n\longrightarrow1 .\]
+
+\newpage
+\fontsize{11.7}{20}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{2　大きな変位による配置の強制}
+
+点 $(x,y)$ は $f(x)=y$ を表す。行・列を同じだけ平行移動しても変位と距離は変わらない。$h\ge2$ とし、中央に残す行・列の候補を次で定める。
+\[
+ X=[1,2h-1]\cup\{2h+1\},\quad Y=[1,2h],\quad
+ Z=[2,2h-1]\cup\{0,2h+1\}.
+\]
+$A$ は $h$ 個の正整数からなり、$\max A<2h$ とする。変位が $A\uplus(-A)$ となる全単射を、$X\to X$ なら X 型、$Y\to Z$ なら Y 型と呼ぶ。
+
+\boldink{補題 4}　ちょうど一方の型だけに実現があるとする。X 型なら $b=4$、Y 型なら $b=2$ とおく。任意の整数 $k\ge0$ に対して $n=2h+2k+2$ とすれば
+\[
+ M_{h^2+1-\sum A}(n)\ \ge\ n-2h+b .
+\]
+
+\boldink{証明}　台集合を $[-k,2h+1+k]$ に移し、正変位を
+\[
+ S=A\uplus\{2h+2s-1:1\le s\le k\}\uplus\{2h+2k\} \tag{1}
+\]
+とする。和は $\sum A+2hk+k^2+2h+2k$ であり、欠損は $h^2+1-\sum A$ となる。
+
+最大変位 $2h+2k$ の始点は $i-k$、最小変位 $-(2h+2k)$ の終点は $1-j-k$ と書ける。ここで $i,j\in\{0,1\}$ である。この二つの順序対を除くと、残る行と列は順に $R(k,i,j)$ と $R(k,1-j,1-i)$ になる。ただし
+\[
+ R(s,i,j)=[2-s,2h-1+s]\cup\{1-i-s,2h+j+s\}.
+\]
+例えば最小変位の始点は $2h+1+k-j$ なので、上端の 2 行のうち $2h+k+j$ が残る。以下、$k=0$ のときは直ちに中央の判定に進む。この形で $s\ge1$ とする。変位 $2h+2s-1$ を置ける点は次の各行の 1 点に限る。
+\begin{center}
+\begin{tabular}{cll}\toprule
+条件 & 強制される点 & ほかの候補が消える理由\\\midrule
+$i=0$ & $(2-s,2h+1+s)$ & 行 $1-s$ に必要な列 $2h+s$ がない\\
+$i=1$ & $(-s,2h-1+s)$ & 行 $1-s$ がなく、最大列は $2h+s$\\\bottomrule
+\end{tabular}
+\end{center}
+負の側は $i$ を $1-j$ に替え、表の座標を交換する。両点は別々の行と列を使う。これらを除いた行・列は同じ式で $(s,i,j)$ を $(s-1,1-i,1-j)$ に替えたものになる。従って中央までの配置は強制され、逆順に全ての点を戻すこともできる。
+
+\newpage
+\fontsize{11.8}{22}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{3　二群の分離と欠損 2 の厳密値}
+
+$s=0$ での $(i,j)$ が $(0,1),(1,0),(0,0),(1,1)$ の順に、中央は X 型、その反転、Y 型、その逆写像となる。反転は行・列に同時に $x\mapsto2h+1-x$ を施す操作である。反転も逆写像も変位の符号を反転させるため、対称な多重集合を保つ。
+
+実現する二群の $i,j$ の値は各段階で両方とも逆なので、外側では同じ変位の点が一致しない。異なる変位が同じ点を与えることもない。中央の変位とは絶対値の範囲も異なる。中央で共有できる行は $2h-2$ 個である。X 型の一方に固有の行と列はともに $1,2h+1$ であり、その交点での変位は 0 または $\pm2h$ となって禁止される。従ってこれらの行と列が使う 4 点は全て異なり、共有点は高々 $2h-4$ 個である。二群を結ぶには少なくとも $n-2h+b$ か所を変更する必要がある。これで補題 4 を得た。\q
+
+\boldink{定理 1 の証明}　$h=3,\ A=\{2,2,4\}$ とする。(1) の欠損は $9+1-8=2$ となる。具体的には $n=2k+8$ に対して
+\[
+ S=\{2,2,4\}\uplus\{2s+5:1\le s\le k\}\uplus\{2k+6\}
+\]
+を用いる。中央の全変位が偶数なので、Y 型では偶数行 $2,4,6$ が偶数列 $0,2,4$ に移り、差の和は $-6$ になる。しかし $\{-4,-2,-2,2,2,4\}$ から 3 項を取れば、同符号なら和の絶対値は 8、混合なら 4 以下である。従って Y 型は存在しない。
+
+X 型では偶数 2 点の交換が強制される。奇数 4 点を昇順に $0,1,2,3$ に縮めると残る変位は $\pm1,\pm2$ である。距離 1 の互換を一つ取れば残り 2 点の距離は 1 または 3 で、互換二つでは実現できない。従って 4 巡回となる。両端の 0 と 3 は互いに隣接できず、ともに 1 と 2 に隣接するため、向きだけが自由である。反転側も含めると次の表を得る。
+\begin{center}
+\begin{tabular}{cccc}\toprule
+$(i,j)$ & 行の順序 & 像の列 1 & 像の列 2\\\midrule
+$(0,1)$ & $1,2,3,4,5,7$ & $3,4,7,2,1,5$ & $5,4,1,2,7,3$\\
+$(1,0)$ & $0,2,3,4,5,6$ & $2,6,5,0,3,4$ & $4,0,5,6,3,2$\\\bottomrule
+\end{tabular}
+\end{center}
+共通の行 $2,3,4,5$ のいずれでも二群の像は交わらない。従って全実現は 4 個、群内距離は 4、群間距離は $n$ である。$r<n$ では二群が分離し、$r=n$ では全実現が互いに隣接する。$k\ge0$ は任意なので結論を得る。\q
+
+\newpage
+\fontsize{12}{22}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{4　剰余類を用いた一般の欠損の構成}
+
+\boldink{定理 2 の証明}　任意の $d\ge5$ に対し、X 型のみが存在するような $A$ を構成する。
+\[
+ u=\lfloor\sqrt{d-1}\rfloor,\qquad t=u-1,\qquad g=d-1-t^2,\qquad h=2g+t
+\]
+とおく。$(t+1)^2\le d-1<(t+2)^2$ より $t\ge1$ かつ $2t+1\le g\le4t+3$ である。
+
+$X=[1,4g+2t-1]\cup\{4g+2t+1\}$ を $g$ を法とする剰余類に分ける。まず $[1,4g]$ が各類に 4 点を与える。続く $2t-1$ 点と最後の 1 点の剰余は
+\[
+                   1,2,\ldots,2t-1,\quad 2t+1\pmod g
+\]
+で相異なる。最後の剰余が 0 の場合も含む。従って $2t$ 類は 5 点、残る $g-2t$ 類は 4 点を持ち、各類の点は公差 $g$ の等差数列となる。剰余 $2t$ の類には 4 点がある。
+
+各類の点を小さい順に 0 から番号付けし、次の表に従って同じ類の中で置換する。像の欄は番号順の行き先、右端は各類での正変位の和を $g$ で割った値である。
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccc}\toprule
+対象 & 類の数 & 像 & 正変位和 $/g$\\\midrule
+5 点の類の半分 & $t$ & $2,3,4,0,1$ & 6\\
+残る 5 点の類 & $t$ & $3,4,0,1,2$ & 6\\
+剰余 $2t$ の類 & 1 & $1,3,0,2$ & 3\\
+残る 4 点の類 & $g-2t-1$ & $2,3,0,1$ & 4\\\bottomrule
+\end{tabular}
+\end{center}
+上の 2 種類は互いに逆で、下の 2 種類はそれぞれ変位が正負対称である。固定点はなく、最大絶対変位は $3g<2h$ である。正の変位を集めて $A$ とすると
+\[
+ \sum A=g\{12t+3+4(g-2t-1)\}=4g^2+4gt-g,
+ \qquad h^2+1-\sum A=t^2+g+1=d .
+\]
+
+全変位が $g$ の倍数なので、Y 型の全単射は各剰余類の個数を保存する。しかし $Y$ から $Z$ へは $1,2h$ を除いて $0,2h+1$ を加える。剰余 1 の個数が 1 減るので Y 型は存在しない。$h\le9t+6=9u-3$ より $n\ge18u-4$ なら $k=(n-2h-2)/2\ge0$ であり、補題 4 から $M_d(n)\ge n-2h+4\ge n-18u+10$ を得る。上界は距離の定義から従う。\q
+
+\newpage
+\fontsize{11.5}{20.5}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{5　小さい欠損と極限の証明}
+
+\boldink{補題 5}　$d\in\{1,2,3,4\}$、$n\ge10$ が偶数ならば $M_d(n)\ge n-6$ である。
+
+\boldink{証明}　欠損 2 は定理 1 に従う。ほかの 3 例には補題 4 の Y 型を用いる。表の最終列は行 $1,\ldots,2h$ に対する順序付きの像である。各成分から行番号を引けば、正負の変位の多重集合がそれぞれ $A,-A$ であることが確かめられる。
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{cccc}\toprule
+$d$ & $h$ & $A$ & $Y\to Z$ の像\\\midrule
+1 & 2 & $1,3$ & $2,5,0,3$\\
+3 & 2 & $1,1$ & $0,3,2,5$\\
+4 & 4 & $1,4,4,4$ & $0,6,7,5,9,2,3,4$\\\bottomrule
+\end{tabular}
+\end{center}
+欠損 1 では $X=\{1,2,3,5\}$ の点 5 は 2 としか結べず、互換が強制される。残りの 1 と 3 の距離は 2 で使えない。欠損 3 では 5 の行き先がない。
+
+欠損 4 では $X=\{1,2,3,4,5,6,7,9\}$ で、4 から距離 4 の点がない。従って 4 への入辺と出辺がただ二つの絶対変位 1 を使う。それらの符号が逆なので 4 は 3 または 5 と互換をなす。3 と交換すると 7 の行き先がなくなり、5 と交換すると 1 の行き先がなくなる。よっていずれの例にも X 型は存在しない。表の各行で $d=h^2+1-\sum A$ であり、補題 4 により $M_d(n)\ge n-2h+2\ge n-6$ を得る。\q
+
+\boldink{系 3 の証明}　$d=d(n)=o(n^2)$ より $\sqrt d/n\to0$ である。従って十分大きな偶数 $n$ では $n\ge10$ かつ $n\ge18\sqrt d$ である。定理 2 と補題 5 を合わせると、欠損が 4 以下に何度戻っても
+\[
+             0\le 1-\frac{M_d(n)}n\le\frac{18\sqrt d}{n}
+\]
+となる。両構成が実現の存在も保証するので、結論が従う。\q
+
+\boldink{適用範囲}　$d=m^2-m$ のとき、正整数 $m$ 個の和が $m$ なので全て 1 である。端の点 0 は 1 と交換するしかなく、順次同じ議論で全体が一意に決まる。従って $M_d(n)=0$ である。二次の大きさの欠損全てに系 3 を拡張することはできない。
+
+\newpage
+\fontsize{11.6}{21}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{6　変更箇所数と巡回長の違い}
+
+定理 1 の構成では各段階で $i=1-j$ なので、外側の正負の点は座標を交換した対である。全実現の巡回分解は 4 巡回一つと $(n-4)/2$ 個の互換からなる。例えば $n=8$ では $S=\{2,2,4,6\}$ であり、表の 4 個で尽きる。
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{cll}\toprule
+実現 & $f(0),\ldots,f(7)$ & 巡回分解\\\midrule
+$f_1$ & $6,3,4,7,2,1,0,5$ & $(0\,6)(2\,4)(1\,3\,7\,5)$\\
+$f_2$ & $6,5,4,1,2,7,0,3$ & $(0\,6)(2\,4)(1\,5\,7\,3)$\\
+$g_1$ & $2,7,6,5,0,3,4,1$ & $(1\,7)(3\,5)(0\,2\,6\,4)$\\
+$g_2$ & $4,7,0,5,6,3,2,1$ & $(1\,7)(3\,5)(0\,4\,6\,2)$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\foreach \x/\r in {0/3,5/4,10/8}{
+\begin{scope}[shift={(\x,0)}]
+\node[ink] at (1.35,1.65) {$r=\r$};
+\ifnum\r>3 \draw[very thick,ink] (0,1)--(0,0) (2.7,1)--(2.7,0);\fi
+\ifnum\r>4 \draw[ink] (0,1)--(2.7,1)--(0,0)--(2.7,0)--cycle;\fi
+\foreach \a/\b/\c in {0/1/f_1,0/0/f_2,2.7/1/g_1,2.7/0/g_2}
+\node[draw=ink,circle,fill=white,inner sep=2pt] at (\a,\b) {$\c$};
+\end{scope}}
+\end{tikzpicture}\par
+{\small 図 1　距離 4 で二つの対ができ、距離 8 で初めて全体がつながる。}
+\end{center}
+巡回が全て短くても、大きな変更が必要になり得る。逆に、ある変位多重集合が長い巡回をどこまで強制できるだろうか。順列 $f$ の最長巡回長を $\lambda(f)$ とし、
+\[
+ F_2(n)=\max_{\substack{S:\ d=2\\ \mathcal F(S)\ne\varnothing}}
+            \ \min_{f\in\mathcal F(S)}\lambda(f)
+\]
+とおく。この量は各実現集合で一つの順列を選ぶ問題に対応する。連結閾値では、実現集合の全体を結ぶ経路が必要だった。
+
+\boldink{予想 6}　偶数 $n\ge6$ に対して $F_2(n)=4\lfloor(n-2)/4\rfloor$ である。次節の計算は $n=24$ までを扱う。一般の場合の上下界の一致は未証明である。
+
+\newpage
+\fontsize{11.5}{20}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{7　巡回長の有限計算}
+
+$B=[0,m-1]$、$H=[m,2m-1]$ とする。第 1 節の行集合 $P$ と列集合 $Q$ について
+\[
+             \left(\sum P-\sum B\right)+\left(\sum H-\sum Q\right)=2
+\]
+で、両項は非負である。両方が 1 なら、$P$ は $B$ の $m-1$ を $m$ に替えた集合、$Q$ はその補集合となる。正変位の対応を逆向きにも使えば互換だけで実現でき、最長巡回長の最小値は 2 である。
+
+残りは逆順列を取って $P=B$ としてよい。実際、逆順列の正変位の始点と終点は $Q^c,P^c$ になる。和を 2 減らした $Q$ は次のどちらかである。2 点以上を入れ替えると和は少なくとも 4 減るため、1 点だけを 2 下げることになる。
+\[
+ A'=(H\setminus\{m\})\cup\{m-2\},\qquad
+ C'=(H\setminus\{m+1\})\cup\{m-1\}.
+\]
+行・列の同時反転 $x\mapsto n-1-x$ は正負を入れ替え、$C'$ を $(A')^c$ に移す。よって $Q=A'$ の場合を調べれば足りる。逆順列と反転は巡回長を保つ。$B\to A'$ と $B\to C'$ に同じ正変位を割り当て、後者を反転すれば全ての組合せが得られる。
+
+\boldink{列挙手順}　$S$ を降順に生成する。先頭 $j$ 項の和は最大の $j$ 列の和と最小の $j$ 行の和の差 $j(n-j)$ 以下に限る。各変位を大きい方から未使用の行・列に割り当て、同値の変位は行昇順とする。既に処理した $S$ での最小値の最大を $L$（初期値 2）とする。全巡回の長さが $L$ 以下の実現を一つ見つければ、その $S$ の探索を終えてよい。
+\begin{center}
+\begin{tabular}{rrrr@{\hspace{8mm}}rrrr}\toprule
+$n$ & 候補数 & 実現可能 & $F_2$ & $n$ & 候補数 & 実現可能 & $F_2$\\\midrule
+6&4&4&4&16&6,224&6,222&12\\
+8&16&16&4&18&31,011&30,993&16\\
+10&65&65&8&20&159,396&159,274&16\\
+12&283&283&8&22&840,336&839,650&20\\
+14&1,296&1,296&12&24&4,526,027&4,522,466&20\\\bottomrule
+\end{tabular}
+\end{center}
+例えば $n=24$ では $23$ が 1 個、$13$ が 4 個、$11$ が 6 個、$1$ が 1 個の多重集合で最小値 20 を取る。表は C++ による列挙記録に基づく有限計算である。
+
+\newpage
+\fontsize{12}{23}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{8　符号対称性を外したときの実現障害}
+
+最後に、変位の実現可能性そのものに関する例を示す。ここでは奇数 $n=2m+1$、$m\ge3$ とし、符号対称性を仮定しない。任意の順列の変位を降順に $a_1,\ldots,a_n$ と書けば、総和は 0 で、第 7 節と同じ理由により $\sum_{i=1}^j a_i\le j(n-j)$ となる。
+
+\boldink{命題 7}　次の変位多重集合は総和が 0、各項の絶対値の最大公約数が 1 であり、全ての $1\le j<n$ で上の不等式が真に成立するが、実現を持たない。
+\[
+          m\ \text{が 1 個},\qquad m-1\ \text{が }m\text{ 個},\qquad
+          -m\ \text{が }m\text{ 個}.
+\]
+
+\boldink{証明}　総和は $m+m(m-1)-m^2=0$ で、$m$ と $m-1$ は互いに素である。先頭和を引いた差は
+\[
+ j(n-j)-\sum_{i=1}^j a_i=
+ \begin{cases}
+ (j-1)(m+1-j)+m & 1\le j\le m+1,\\
+ (j-m)(n-j) & m+1<j<n
+ \end{cases}
+\]
+となり正である。一方、列 $0,\ldots,m-2$ には正変位で到達できない。従って行 $m,\ldots,2m-2$ は全て変位 $-m$ を使う。さらに行 $2m-1,2m$ も正変位を使えないので、負変位は少なくとも $m+1$ 個必要となり矛盾する。\q
+
+\boldink{関連研究}　置換行列の対角線ごとの和は Brualdi と Fritscher [1] の Toeplitz X-ray であり、変位の重複度を列挙したものに等しい。例えば列番号と行番号の差が $a$ の対角線の和は、変位 $a$ の個数である。Nordh [2] は二値の Hankel X-ray と極値 Skolem 集合の対応を扱った。列順を反転すると対角線と反対角線が入れ替わる。命題 7 は重複を許す例であり、二値の場合の反例にはならない。
+
+本稿の定理 1、2 が問うのは、対角線和を保つ置換行列の間を何行ずつ変更して移れるかである。行の値を変えると、その行で 1 があった位置と新しく 1 になる位置の 2 成分が変わる。従って行列の成分単位で変更数を測ると本稿の距離の 2 倍となる。
+
+著者の調査した範囲では、欠損 2 の連結閾値の厳密値を与える定理 1、または正の劣二次欠損での極限を与える系 3 と同一の結果は確認されていない。
+
+\newpage
+\fontsize{11.4}{19.5}\selectfont
+\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+
+\secx{9　検証範囲と今後の問題}
+
+\boldink{紙上の証明と計算の関係}　定理 1、定理 2、系 3 は第 2～5 節だけで証明され、巡回長の計算表に依存しない。定理 1 の上界は実現数によらず、下界には (1) の一つの多重集合で十分である。第 7 節の数値は予想 6 の根拠に限って用いた。
+
+\boldink{構成の再検査}　欠損 2 については偶数 $8\le n\le80$ の各 $n$ で (1) の実現を列挙した。実現は各 4 個で、少なくとも 1 行が一致する順列を結ぶと、ある実現から到達できたのは自身を含めて 2 個だった。一般構成については $5\le d\le2000$ の各 $d$ と $k=0,1,4$ で二つの配置を生成し、行・列の範囲、変位の対称性、欠損および共有点数の上界を再検査した。
+
+\boldink{形式化の対象}　Lean 4 用の補足資料では、順列を行と列の対のリストで表す。各変位を割り当てるごとに使った行と列を除く。$n$ 行と $n$ 列を重複なく使う $n$ 対から全単射が一意に定まる。逆に任意の実現の点を指定変位の順に列挙すればこの表現が得られる。相手に含まれない対の数は、各行に 1 点だけあることからハミング距離に等しい。
+
+区間を平行移動し、同じ変位の点の列挙順を変えても距離は変わらない。従って全ての実現可能な入力に共通する最小の変更上限を表す \texttt{M m d} は、本稿の $M_d(2m)$ に一致する。
+
+\boldink{Lean による検査}　Lean 4.38.0-rc2 で対象の 22 宣言を検査した。主な対応を示す。
+\begin{center}
+{\small
+\begin{tabular}{lll}\toprule
+本文 & 名前空間 & 宣言名 \\\midrule
+定理 1 & \texttt{Displacement} & \texttt{exactTwo}\\
+定理 2 の下界 & \texttt{Displacement} & \texttt{quantitative}\\
+系 3 の極限 & \texttt{Displacement} & \texttt{ratioLimit}\\
+命題 7 & \texttt{DisplacementGap} & \texttt{forbidden}, \texttt{properMajorization}\\\bottomrule
+\end{tabular}}
+\end{center}
+依存公理は \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound} の範囲内であった。上記の表現の対応、実現の個数の決定および巡回長の列挙はこの検査の対象外である。
+
+\boldink{残る問題}　固定した正の欠損 $d$ に対して $n-M_d(n)$ は十分大きい偶数 $n$ で一定になるだろうか。定理 2 と補題 5 はこの差の有界性を与え、定理 1 は $d=2$ の場合に差が 0 になることを示す。欠損が二次の大きさになる場合の閾値も未決定である。
+
+\boldink{生成 AI の利用}　課題の具体化、構成と証明の探索、計算プログラムと Lean コードの作成、文献調査および執筆は、生成 AI（OpenAI ChatGPT）を主体に進めた。研究を進めた本人が課題の選択と検証作業に携わった。本稿は査読前の研究資料である。
+
+\secx{参考文献}
+{\small
+[1] R. A. Brualdi and E. Fritscher. \href{https://doi.org/10.1016/j.laa.2014.02.037}{Hankel and Toeplitz X-rays of permutations}. Linear Algebra and its Applications 449 (2014), 350–380.\par
+[2] G. Nordh. A note on X-rays of permutations and a problem of Brualdi and Fritscher. \href{https://arxiv.org/abs/1707.03928}{arXiv:1707.03928} (2017).\par}
+\end{document}

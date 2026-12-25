@@ -1,0 +1,21 @@
+DCase11.lean:12:15: warning: This simp argument is unused:
+  dropAt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reg] at p0 p1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+DCase11.lean:20:17: warning: This simp argument is unused:
+  dropAt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reg] at p0 p1 p2 p3
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+DCase11.lean:96:17: warning: This simp argument is unused:
+  dropAt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reg] at p0 p1 p2 p3
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

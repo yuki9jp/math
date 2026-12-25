@@ -1,0 +1,60 @@
+GSmall.lean:14:57: warning: This simp argument is unused:
+  X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dropAt, Y, Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+GSmall.lean:21:35: warning: This simp argument is unused:
+  Y
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [admissible, dropAt, X, Z] at a0 a1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+GSmall.lean:21:37: warning: This simp argument is unused:
+  Z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [admissible, dropAt, X, Y] at a0 a1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+GSmall.lean:23:60: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+GSmall.lean:23:56: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+GSmall.lean:23:60: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+GSmall.lean:37:59: warning: This simp argument is unused:
+  Y
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dropAt, X, Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+GSmall.lean:37:61: warning: This simp argument is unused:
+  Z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dropAt, X, Y]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+GSmall.lean:46:33: warning: This simp argument is unused:
+  X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [admissible, dropAt, Y, Z] at a0 a1 a2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+GSmall.lean:48:63: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+GSmall.lean:48:59: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+GSmall.lean:48:63: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

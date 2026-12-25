@@ -1,0 +1,10 @@
+6 candidates 4 feasible 4 F2 4 witness 3 3 1
+8 candidates 16 feasible 16 F2 4 witness 7 3 3 1
+10 candidates 65 feasible 65 F2 8 witness 7 5 5 5 1
+12 candidates 283 feasible 283 F2 8 witness 11 7 5 5 5 1
+14 candidates 1296 feasible 1296 F2 12 witness 9 9 7 7 7 7 1
+16 candidates 6224 feasible 6222 F2 12 witness 15 9 9 7 7 7 7 1
+18 candidates 31011 feasible 30993 F2 16 witness 11 11 11 9 9 9 9 9 1
+20 candidates 159396 feasible 159274 F2 16 witness 19 11 11 11 9 9 9 9 9 1
+22 candidates 840336 feasible 839650 F2 20 witness 13 13 13 13 11 11 11 11 11 11 1
+24 candidates 4526027 feasible 4522466 F2 20 witness 23 13 13 13 13 11 11 11 11 11 11 1
